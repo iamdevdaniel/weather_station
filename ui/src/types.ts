@@ -8,7 +8,6 @@ export type Sample = {
 	barometricPressure: number | null
 	lightLux: number | null
 	soundRmsAdc: number | null
-	batteryVoltageV: number | null
 }
 
 export type MetricKey = Exclude<

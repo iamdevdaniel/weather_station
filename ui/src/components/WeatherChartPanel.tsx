@@ -9,6 +9,7 @@ import { ReadingStatus } from "./ReadingStatus"
 type Props = {
 	samples: Sample[]
 	loading: boolean
+	hasError: boolean
 	uploadIntervalSeconds: number | null
 	timeRange: TimeRange
 	onTimeRangeChange: (range: TimeRange) => void
@@ -17,6 +18,7 @@ type Props = {
 export function WeatherChartPanel({
 	samples,
 	loading,
+	hasError,
 	uploadIntervalSeconds,
 	timeRange,
 	onTimeRangeChange,
@@ -49,6 +51,7 @@ export function WeatherChartPanel({
 				timeRange={timeRange}
 			/>
 			<ReadingStatus
+				hasError={hasError}
 				latest={samples.at(-1)}
 				uploadIntervalSeconds={uploadIntervalSeconds}
 			/>

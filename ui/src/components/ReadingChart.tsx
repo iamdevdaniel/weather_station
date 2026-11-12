@@ -89,11 +89,7 @@ export function ReadingChart({
 									return value % 10 === 0 ? `${value}°` : ""
 								}
 
-								return value.toFixed(
-									selectedMetric === "batteryVoltageV"
-										? 2
-										: 0,
-								)
+								return value.toFixed(0)
 							}}
 						/>
 						<Tooltip

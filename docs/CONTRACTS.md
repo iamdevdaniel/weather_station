@@ -86,7 +86,6 @@ type ApiError = { error: { code: string; message: string } }
 ```
 
 **Device routes**
-
 - `weather-station-api.maydanachi.workers.dev` serves only these authenticated
   device routes; public UI and read routes return `404` on that host.
 - `POST /api/v1/uploads` stores queued samples and returns configuration and any
@@ -110,7 +109,8 @@ type ApiError = { error: { code: string; message: string } }
   - `GET /api/v1/stations/:stationId/days/:date`
 
 UI data adds `capturedAt`, `timeState` (`synced`, `derived`, or `missing`), and
-`receivedAt`.
+`receivedAt`. Public read responses omit battery readings; those remain stored
+for future internal diagnostics.
 
 ## D1
 

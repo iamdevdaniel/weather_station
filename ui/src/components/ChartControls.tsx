@@ -18,19 +18,10 @@ export function ChartControls({
 	onTimeRangeChange,
 }: Props) {
 	const { t } = useTranslation()
-	const rangeLabel =
-		timeRange === "today"
-			? t("today")
-			: timeRange === "fourHours"
-				? t("lastFourHours")
-				: t("lastFiveDays")
 
 	return (
 		<div className="chart-controls">
-			<div>
-				<p className="eyebrow">{rangeLabel}</p>
-				<h2 className="metric-title">{t(selected.labelKey)}</h2>
-			</div>
+			<h2 className="metric-title">{t(selected.labelKey)}</h2>
 			<div className="chart-actions">
 				<fieldset
 					className="range-control"
@@ -55,20 +46,25 @@ export function ChartControls({
 						{t("fiveDays")}
 					</RangeButton>
 				</fieldset>
-				<select
-					className="metric-select"
+				<fieldset
+					className="metric-control"
 					aria-label={t("chartMeasurement")}
-					value={selectedMetric}
-					onChange={(event) =>
-						onMetricChange(event.target.value as MetricKey)
-					}
 				>
 					{metrics.map((metric) => (
-						<option key={metric.key} value={metric.key}>
-							{t(metric.labelKey)}
-						</option>
+						<button
+							type="button"
+							className="metric-button"
+							key={metric.key}
+							data-active={selectedMetric === metric.key}
+							aria-label={t(metric.labelKey)}
+							aria-pressed={selectedMetric === metric.key}
+							title={t(metric.labelKey)}
+							onClick={() => onMetricChange(metric.key)}
+						>
+							<span aria-hidden="true">{metric.emoji}</span>
+						</button>
 					))}
-				</select>
+				</fieldset>
 			</div>
 		</div>
 	)

@@ -2,7 +2,6 @@ import { useState } from "react"
 import { ErrorBanner } from "./components/ErrorBanner"
 import { LanguageSwitcher } from "./components/LanguageSwitcher"
 import { StationHeader } from "./components/StationHeader"
-import { StationStatus } from "./components/StationStatus"
 import { WeatherChartPanel } from "./components/WeatherChartPanel"
 import { useStationSamples } from "./hooks/useStationSamples"
 import type { TimeRange } from "./types"
@@ -17,18 +16,12 @@ function App() {
 				<StationHeader />
 				<LanguageSwitcher />
 			</div>
-			<div className="station-status-row">
-				<StationStatus
-					hasError={Boolean(station.error)}
-					latest={station.samples.at(-1)}
-					uploadIntervalSeconds={station.uploadIntervalSeconds}
-				/>
-			</div>
 			<div className="chart-row">
 				<ErrorBanner error={station.error} onRetry={station.reload} />
 				<WeatherChartPanel
 					samples={station.samples}
 					loading={station.loading}
+					hasError={Boolean(station.error)}
 					uploadIntervalSeconds={station.uploadIntervalSeconds}
 					timeRange={timeRange}
 					onTimeRangeChange={setTimeRange}

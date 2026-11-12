@@ -1,5 +1,17 @@
 import type { StationConfig } from "./contracts"
 
+const PUBLIC_SAMPLE_COLUMNS = `boot_id AS bootId,
+				        sequence,
+				        captured_at AS capturedAt,
+				        time_state AS timeState,
+				        temperature_c AS temperatureC,
+				        humidity_pct AS humidityPct,
+				        barometric_pressure AS barometricPressure,
+				        light_lux AS lightLux,
+				        sound_rms_adc AS soundRmsAdc,
+				        quality_flags AS qualityFlags,
+				        received_at AS receivedAt`
+
 export function findStation(database: D1Database, stationId: string) {
 	return database
 		.prepare(
@@ -30,7 +42,7 @@ export function findStationConfig(database: D1Database, stationId: string) {
 export function findLatestSample(database: D1Database, stationId: string) {
 	return database
 		.prepare(
-			`SELECT *
+			`SELECT ${PUBLIC_SAMPLE_COLUMNS}
 			 FROM samples
 			 WHERE station_id = ?
 			 ORDER BY received_at DESC, sequence DESC
@@ -47,18 +59,7 @@ export function findRecentSamples(
 ) {
 	return database
 		.prepare(
-			`SELECT boot_id AS bootId,
-			        sequence,
-			        captured_at AS capturedAt,
-			        time_state AS timeState,
-			        temperature_c AS temperatureC,
-			        humidity_pct AS humidityPct,
-			        barometric_pressure AS barometricPressure,
-			        light_lux AS lightLux,
-			        sound_rms_adc AS soundRmsAdc,
-			        battery_voltage_v AS batteryVoltageV,
-			        quality_flags AS qualityFlags,
-			        received_at AS receivedAt
+			`SELECT ${PUBLIC_SAMPLE_COLUMNS}
 			 FROM samples
 			 WHERE station_id = ?
 			 ORDER BY received_at DESC, sequence DESC
